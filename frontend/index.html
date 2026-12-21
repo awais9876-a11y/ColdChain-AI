@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ColdChain AI — Vaccine Cold-Chain Logistics &amp; AI Optimizer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+  <!-- LANDING PAGE (Default Initial View) -->
+  <div id="landing-page" class="landing-page">
+    <!-- Subtle outer vertical guide lines with glowing diamond nodes -->
+    <div class="hero-beam hero-beam-left" aria-hidden="true">
+      <span class="beam-node beam-node-1"></span>
+      <span class="beam-node beam-node-2"></span>
+    </div>
+    <div class="hero-beam hero-beam-right" aria-hidden="true">
+      <span class="beam-node beam-node-1"></span>
+      <span class="beam-node beam-node-2"></span>
+    </div>
+
+    <!-- Minimal Top Navbar -->
+    <header class="landing-header">
+      <div class="landing-header-inner">
+        <a href="#landing-page" class="landing-brand" aria-label="ColdChain AI home">
+          <span class="landing-brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
+            </svg>
+          </span>
+          <span>ColdChain <span class="landing-brand-accent">AI</span></span>
+        </a>
+
+        <nav class="landing-nav-pill" aria-label="Primary app shortcuts">
+          <button id="btn-landing-nav-tower" class="landing-nav-btn active" type="button">Control Tower</button>
+          <button id="btn-landing-nav-lab" class="landing-nav-btn" type="button">Algorithm Lab</button>
+        </nav>
+
+        <div class="landing-header-actions">
+          <button id="btn-landing-nav-cta" class="lc-btn lc-btn-lime lc-btn-compact" type="button">
+            <span>Launch Console</span>
+            <span class="lc-btn-circle" aria-hidden="true">&nearr;</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Spacious Two-Column Hero (Fits cleanly in ~1 viewport) -->
+    <main class="landing-hero">
+      <div class="landing-container">
+        <div class="hero-grid">
+          <!-- Left Hero Copy -->
+          <div class="hero-copy">
+            <div class="hero-eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>Semester 04 &middot; AI Project</span>
+            </div>
+
+            <h1 class="hero-title">
+              Protect every dose.<br />
+              Optimize every <span class="hero-highlight">route.</span><br />
+              Zero thermal loss.
+            </h1>
+
+            <p class="hero-subtitle">
+              Vaccine cold-chain routing, fleet assignment, and thermal simulation &mdash; powered by Python AI algorithms.
+            </p>
+
+            <div class="hero-cta-row">
+              <button id="btn-landing-launch" class="lc-btn lc-btn-lime" type="button">
+                <span>Launch Console</span>
+                <span class="lc-btn-circle" aria-hidden="true">&rarr;</span>
+              </button>
+
+              <button id="btn-landing-custom" class="lc-btn lc-btn-dark" type="button">
+                <span>Custom Setup</span>
+                <span class="lc-btn-circle" aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Hero: One Clean, Spacious, Lime-Framed Live Thermal Preview -->
+          <div class="hero-preview-frame" aria-label="Live thermal preview for Pfizer Ultra-Cold route">
+            <div class="hero-preview-card">
+              <div class="preview-header">
+                <span class="preview-title">Live Thermal Preview</span>
+                <span class="preview-badge">
+                  <span class="preview-badge-dot" aria-hidden="true"></span>
+                  <span>In Range</span>
+                </span>
+              </div>
+
+              <div class="preview-readout">
+                <div id="preview-temp-value" class="preview-temp">-72.4 &deg;C</div>
+                <div class="preview-meta">Pfizer Ultra-Cold &middot; -80&deg;C to -60&deg;C</div>
+              </div>
+
+              <div class="preview-chart-wrap">
+                <svg class="preview-svg" viewBox="0 0 420 190" role="img" aria-label="Pfizer ultra-cold temperature curve across Depot, Hub1, North, and West">
+                  <!-- Soft green safe-zone band (-80°C to -60°C) -->
+                  <rect x="44" y="24" width="356" height="106" rx="10" fill="#ecfdf5" />
+                  <line x1="44" y1="24" x2="400" y2="24" stroke="#6ee7b7" stroke-dasharray="4 4" stroke-width="1.2" />
+                  <line x1="44" y1="77" x2="400" y2="77" stroke="#a7f3d0" stroke-dasharray="2 4" stroke-width="1" />
+                  <line x1="44" y1="130" x2="400" y2="130" stroke="#6ee7b7" stroke-dasharray="4 4" stroke-width="1.2" />
+
+                  <!-- Y-axis temperature bounds -->
+                  <text x="8" y="28" font-size="10.5" font-weight="600" fill="#64748b">-60&deg;</text>
+                  <text x="8" y="81" font-size="10.5" font-weight="500" fill="#94a3b8">-70&deg;</text>
+                  <text x="8" y="134" font-size="10.5" font-weight="600" fill="#64748b">-80&deg;</text>
+
+                  <!-- Subtle vertical guides for route stops -->
+                  <line x1="68" y1="130" x2="68" y2="148" stroke="#cbd5e1" stroke-dasharray="2 2" stroke-width="1" />
+                  <line x1="176" y1="130" x2="176" y2="148" stroke="#cbd5e1" stroke-dasharray="2 2" stroke-width="1" />
+                  <line x1="284" y1="130" x2="284" y2="148" stroke="#cbd5e1" stroke-dasharray="2 2" stroke-width="1" />
+                  <line x1="382" y1="130" x2="382" y2="148" stroke="#cbd5e1" stroke-dasharray="2 2" stroke-width="1" />
+
+                  <!-- Smooth area hint under curve -->
+                  <path d="M68,108 C108,102 138,88 176,82 C214,76 246,96 284,68 C322,42 350,60 382,58 L382,130 L68,130 Z" fill="rgba(16, 185, 129, 0.12)" />
+
+                  <!-- Animated temperature curve -->
+                  <path
+                    class="preview-line"
+                    fill="none"
+                    stroke="#0d5c40"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M68,108 C108,102 138,88 176,82 C214,76 246,96 284,68 C322,42 350,60 382,58"
+                  />
+
+                  <!-- Route stop dots -->
+                  <circle class="chart-dot" cx="68" cy="108" r="5" fill="#0d5c40" stroke="#ffffff" stroke-width="2" />
+                  <circle class="chart-dot" cx="176" cy="82" r="5" fill="#0d5c40" stroke="#ffffff" stroke-width="2" />
+                  <circle class="chart-dot" cx="284" cy="68" r="5" fill="#0d5c40" stroke="#ffffff" stroke-width="2" />
+                  <circle class="chart-dot chart-dot-live" cx="382" cy="58" r="6" fill="#dcf850" stroke="#062319" stroke-width="2.2" />
+
+                  <!-- Route stop labels -->
+                  <text x="68" y="166" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Depot</text>
+                  <text x="176" y="166" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Hub1</text>
+                  <text x="284" y="166" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">North</text>
+                  <text x="382" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#062319">West</text>
+
+                  <!-- Subtle route direction arrows between labels -->
+                  <text x="122" y="166" text-anchor="middle" font-size="10.5" fill="#94a3b8">&rarr;</text>
+                  <text x="230" y="166" text-anchor="middle" font-size="10.5" fill="#94a3b8">&rarr;</text>
+                  <text x="333" y="166" text-anchor="middle" font-size="10.5" fill="#94a3b8">&rarr;</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Ultra-Clean Bottom Strip -->
+    <footer class="landing-footer">
+      <div class="landing-container landing-footer-inner">
+        <div class="capability-strip" aria-label="Core AI capabilities">
+          <span>BFS / DFS / UCS / A*</span>
+          <span class="cap-dot" aria-hidden="true">&middot;</span>
+          <span>CSP Fleet Assignment</span>
+          <span class="cap-dot" aria-hidden="true">&middot;</span>
+          <span>GA &amp; Hill Climbing</span>
+          <span class="cap-dot" aria-hidden="true">&middot;</span>
+          <span>Dynamic Replanning</span>
+        </div>
+        <p class="footer-note">ColdChain AI &middot; Artificial Intelligence Semester Project</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- EXISTING CONTROL TOWER APP SHELL (Hidden until launched) -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- LEFT FIXED SIDEBAR -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <button id="btn-brand-overview" class="sidebar-brand" type="button" title="Return to ColdChain AI overview">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">ColdChain AI</span>
+          <span class="brand-tag">Control Tower</span>
+        </div>
+      </button>
+
+      <nav class="sidebar-nav" role="tablist" aria-label="Workspace views">
+        <button class="nav-item active" data-view="tower" type="button" role="tab" aria-selected="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          <span>Control Tower</span>
+        </button>
+
+        <button class="nav-item" data-view="setup" type="button" role="tab" aria-selected="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+          </svg>
+          <span>Delivery Setup</span>
+        </button>
+
+        <button class="nav-item" data-view="routes" type="button" role="tab" aria-selected="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>
+          </svg>
+          <span>Routes &amp; Timeline</span>
+        </button>
+
+        <button class="nav-item" data-view="disruptions" type="button" role="tab" aria-selected="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>
+          </svg>
+          <span>Disruptions</span>
+        </button>
+
+        <button class="nav-item" data-view="lab" type="button" role="tab" aria-selected="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>
+          </svg>
+          <span>Algorithm Lab</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="btn-back-overview" class="sidebar-back-link" type="button">&larr; Back to Overview</button>
+        <div class="sidebar-env">
+          <span class="env-dot" aria-hidden="true"></span>
+          <span>Offline Local Mode</span>
+        </div>
+        <p class="sidebar-note">Academic cold-chain simulation engine (CSP, GA, HC, A*).</p>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="main-area">
+      <!-- TOP COMMAND BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="active-view-title" class="view-title">Control Tower</h1>
+          <span id="meta-chip" class="meta-chip">Depot: CentralDepot · 2026-12-15</span>
+        </div>
+
+        <div class="topbar-right">
+          <span id="status-pill" class="status-pill status-idle">Ready</span>
+          <button id="btn-load-dummy" class="btn btn-outline" type="button">Load Dummy Data</button>
+          <button id="btn-clear-setup" class="btn btn-outline" type="button">New Blank Setup</button>
+          <button id="btn-run-plan" class="btn btn-primary" type="button">Run Plan</button>
+          <button id="btn-download-report" class="btn btn-outline" type="button" disabled>Export Report</button>
+        </div>
+      </header>
+
+      <!-- GLOBAL ERROR BANNER -->
+      <div id="error-banner" class="alert alert-error hidden" role="alert"></div>
+
+      <main class="workspace">
+        <!-- VIEW 1: CONTROL TOWER -->
+        <section id="view-tower" class="view-panel active" aria-label="Control Tower">
+          <!-- KPI HEADER STRIP -->
+          <div class="kpi-strip">
+            <article class="kpi-card">
+              <div class="kpi-label">On-Time Deliveries</div>
+              <div id="kpi-ontime" class="kpi-value tabular">--</div>
+              <div id="kpi-served" class="kpi-sub">Run plan to evaluate</div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-label">Total Distance</div>
+              <div id="kpi-distance" class="kpi-value tabular">--</div>
+              <div id="kpi-travel" class="kpi-sub">Travel time: --</div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-label">Cold-Chain Exposure</div>
+              <div id="kpi-exposure" class="kpi-value tabular">--</div>
+              <div id="kpi-violations" class="kpi-sub">Temp alerts: --</div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-label">Optimizer Runtime</div>
+              <div id="kpi-runtime" class="kpi-value tabular">--</div>
+              <div id="kpi-csp" class="kpi-sub">CSP attempts: --</div>
+            </article>
+          </div>
+
+          <!-- MAP + TEMPERATURE TIMELINE CHART -->
+          <div class="grid-two-wide">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Network &amp; Route Map</h2>
+                  <p class="card-desc">Live geospatial layout of depot, clinics, junctions, and active routes</p>
+                </div>
+                <div class="map-legend">
+                  <span><i class="legend-dot dot-depot"></i>Depot</span>
+                  <span><i class="legend-dot dot-clinic"></i>Clinic</span>
+                  <span><i class="legend-dot dot-junction"></i>Junction</span>
+                  <span><i class="legend-line line-traffic"></i>Traffic</span>
+                  <span><i class="legend-line line-closed"></i>Closed</span>
+                </div>
+              </div>
+              <div class="map-wrap">
+                <svg id="network-map" viewBox="0 0 640 360" role="img" aria-label="Road network and delivery routes"></svg>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Temperature Timeline</h2>
+                  <p class="card-desc">Simulated thermal trajectory with safe-zone band</p>
+                </div>
+                <select id="temp-vehicle-select" class="inline-select" aria-label="Select vehicle for temperature chart">
+                  <option value="">No routes</option>
+                </select>
+              </div>
+              <div class="chart-wrap">
+                <svg id="temp-chart" viewBox="0 0 560 280" role="img" aria-label="Vehicle temperature timeline chart"></svg>
+              </div>
+              <div id="temp-chart-stats" class="chart-stats"></div>
+            </article>
+          </div>
+
+          <!-- FLEET TELEMETRY TABLE -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Fleet Telemetry</h2>
+                <p class="card-desc">Vehicle availability, carrier class, load utilization, and thermal compliance</p>
+              </div>
+              <span class="chip chip-neutral">Live CSP Assignment</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Vehicle</th>
+                    <th>Carrier</th>
+                    <th>Status</th>
+                    <th>Stops</th>
+                    <th>Load Utilization</th>
+                    <th>Dep / Return</th>
+                    <th>Exposure</th>
+                    <th>Inspect</th>
+                  </tr>
+                </thead>
+                <tbody id="fleet-telemetry-tbody">
+                  <tr>
+                    <td colspan="8" class="empty-cell">Run plan to inspect vehicle telemetry and compliance.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- EXPERT ALERTS + STOCK/CSP -->
+          <div class="grid-two-even">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Expert System Alerts</h2>
+                  <p class="card-desc">Rule-based checks for expiry, hold-time, temperature, and time windows</p>
+                </div>
+                <span class="chip chip-neutral">Rule Engine</span>
+              </div>
+              <div id="findings-container" class="findings-list">
+                <p class="empty-state">No evaluation run yet.</p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Vaccine Stock &amp; Allocation</h2>
+                  <p class="card-desc">Inventory balance against clinic demand and CSP carrier assignment</p>
+                </div>
+                <span class="chip chip-neutral">Backtracking + MRV</span>
+              </div>
+              <div id="stock-summary" class="stock-list">
+                <p class="empty-state">Run plan to verify stock requirements.</p>
+              </div>
+              <div id="csp-summary" class="csp-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 2: DELIVERY SETUP -->
+        <section id="view-setup" class="view-panel" aria-label="Delivery Setup">
+          <article class="card panel-inputs">
+            <div class="card-header">
+              <div>
+                <h2>Delivery Model Configuration</h2>
+                <p class="card-desc">Edit depot, vaccines, clinics, vehicles, and road network. Renames cascade automatically.</p>
+              </div>
+              <span class="chip chip-teal">Live Editing</span>
+            </div>
+
+            <nav class="tabs" role="tablist" aria-label="Setup sections">
+              <button class="tab active" data-tab="depot" type="button" role="tab" aria-selected="true">Depot</button>
+              <button class="tab" data-tab="vaccines" type="button" role="tab" aria-selected="false">Vaccines</button>
+              <button class="tab" data-tab="clinics" type="button" role="tab" aria-selected="false">Clinics</button>
+              <button class="tab" data-tab="vehicles" type="button" role="tab" aria-selected="false">Vehicles</button>
+              <button class="tab" data-tab="network" type="button" role="tab" aria-selected="false">Roads &amp; Junctions</button>
+            </nav>
+
+            <!-- TAB: DEPOT -->
+            <div id="tab-depot" class="tab-panel active">
+              <div class="form-grid-4">
+                <label class="field">
+                  <span>Central Depot Name</span>
+                  <input id="depot-name" type="text" placeholder="CentralDepot" />
+                </label>
+                <label class="field">
+                  <span>Delivery Date</span>
+                  <input id="plan-date" type="date" />
+                </label>
+                <label class="field">
+                  <span>Depot X (km)</span>
+                  <input id="depot-x" type="number" step="any" />
+                </label>
+                <label class="field">
+                  <span>Depot Y (km)</span>
+                  <input id="depot-y" type="number" step="any" />
+                </label>
+              </div>
+              <div class="callout-info">
+                <strong>Simulation Notice:</strong> Temperature thresholds, warming/cooling rates, and box-opening rises are academic simulation parameters for route planning, not validated vaccine stability specifications.
+              </div>
+            </div>
+
+            <!-- TAB: VACCINES -->
+            <div id="tab-vaccines" class="tab-panel">
+              <div class="section-bar">
+                <h3>Registered Vaccines</h3>
+                <button id="btn-add-vaccine" class="btn btn-small btn-secondary" type="button">+ Add Vaccine</button>
+              </div>
+              <div id="vaccines-list" class="card-grid"></div>
+            </div>
+
+            <!-- TAB: CLINICS -->
+            <div id="tab-clinics" class="tab-panel">
+              <div class="section-bar">
+                <h3>Clinics &amp; Time Windows</h3>
+                <button id="btn-add-clinic" class="btn btn-small btn-secondary" type="button">+ Add Clinic</button>
+              </div>
+              <div id="clinics-list" class="card-grid"></div>
+            </div>
+
+            <!-- TAB: VEHICLES -->
+            <div id="tab-vehicles" class="tab-panel">
+              <div class="section-bar">
+                <h3>Delivery Fleet</h3>
+                <button id="btn-add-vehicle" class="btn btn-small btn-secondary" type="button">+ Add Vehicle</button>
+              </div>
+              <div id="vehicles-list" class="card-grid"></div>
+            </div>
+
+            <!-- TAB: NETWORK -->
+            <div id="tab-network" class="tab-panel">
+              <div class="section-bar">
+                <h3>Extra Junctions</h3>
+                <button id="btn-add-junction" class="btn btn-small btn-secondary" type="button">+ Add Junction</button>
+              </div>
+              <div id="junctions-list" class="card-grid compact"></div>
+
+              <div class="section-bar spaced-top">
+                <h3>Road Connections</h3>
+                <button id="btn-add-road" class="btn btn-small btn-secondary" type="button">+ Add Road</button>
+              </div>
+              <div id="roads-list" class="card-grid compact"></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- VIEW 3: ROUTES & TIMELINE -->
+        <section id="view-routes" class="view-panel" aria-label="Routes and Timeline">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Chain-of-Custody Routes &amp; Schedules</h2>
+                <p class="card-desc">Vehicle milestone timelines, Genetic Algorithm vs Hill Climbing comparison, and stop-by-stop telemetry</p>
+              </div>
+              <span class="chip chip-neutral">GA vs Hill Climbing</span>
+            </div>
+            <div id="routes-container" class="routes-stack">
+              <p class="empty-state">Click <strong>Run Plan</strong> to compute optimized vehicle routes and milestone timelines.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- VIEW 4: DISRUPTIONS -->
+        <section id="view-disruptions" class="view-panel" aria-label="Disruptions and Dynamic Replanning">
+          <div class="grid-two-even">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Dynamic Replanning Simulator</h2>
+                  <p class="card-desc">Inject operational disruptions and trigger immediate route re-optimization</p>
+                </div>
+                <span class="chip chip-warn">Simulation</span>
+              </div>
+
+              <div class="replan-controls">
+                <label class="field">
+                  <span>Unexpected Event</span>
+                  <select id="disruption-type">
+                    <option value="road_closure">1. Road Closure</option>
+                    <option value="traffic">2. Traffic Congestion</option>
+                    <option value="breakdown">3. Vehicle Breakdown</option>
+                  </select>
+                </label>
+
+                <div id="disruption-road-fields" class="form-grid">
+                  <label class="field">
+                    <span>From Location</span>
+                    <select id="disruption-from"></select>
+                  </label>
+                  <label class="field">
+                    <span>To Location</span>
+                    <select id="disruption-to"></select>
+                  </label>
+                </div>
+
+                <div id="disruption-traffic-field" class="hidden">
+                  <label class="field">
+                    <span>Traffic Multiplier (&ge; 1.0)</span>
+                    <input id="disruption-factor" type="number" min="1" step="0.1" value="2.5" />
+                  </label>
+                </div>
+
+                <div id="disruption-vehicle-field" class="hidden">
+                  <label class="field">
+                    <span>Vehicle Breakdown</span>
+                    <select id="disruption-vehicle"></select>
+                  </label>
+                </div>
+
+                <div class="replan-actions">
+                  <button id="btn-replan" class="btn btn-warning" type="button" disabled>Apply Disruption &amp; Replan</button>
+                  <button id="btn-reset-disruptions" class="btn btn-outline" type="button" disabled>Clear Disruptions</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Disruption Event Log</h2>
+                  <p class="card-desc">Chronological record of applied road closures, congestion, and breakdowns</p>
+                </div>
+                <span id="disruption-count-chip" class="chip chip-neutral">0 events</span>
+              </div>
+              <div id="disruption-log" class="event-log">
+                <p class="empty-state">No disruptions applied in this session.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 5: ALGORITHM LAB -->
+        <section id="view-lab" class="view-panel" aria-label="Algorithm Lab">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Pathfinding Algorithm Comparison</h2>
+                <p class="card-desc">Benchmark BFS, DFS, IDS, UCS, and A* between any two locations on the active road graph</p>
+              </div>
+              <div class="compare-controls">
+                <select id="compare-start" class="inline-select" aria-label="Start location"></select>
+                <span class="arrow-sep" aria-hidden="true">&rarr;</span>
+                <select id="compare-goal" class="inline-select" aria-label="Goal location"></select>
+                <button id="btn-compare" class="btn btn-primary btn-small" type="button">Compare</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Algorithm</th>
+                    <th>Path</th>
+                    <th>Travel Time</th>
+                    <th>Distance</th>
+                    <th>Nodes Expanded</th>
+                    <th>Runtime</th>
+                  </tr>
+                </thead>
+                <tbody id="compare-tbody">
+                  <tr>
+                    <td colspan="6" class="empty-cell">Run plan or click Compare to benchmark BFS, DFS, IDS, UCS, and A*.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="animations.js"></script>
+</body>
+</html>
