@@ -348,9 +348,7 @@ def compare_search_algorithms(network, start, goal):
     return [fn(network, start, goal) for fn in (bfs, dfs, ids, ucs, astar)]
 
 
-# ============================================================
-# 4. CSP VEHICLE ASSIGNMENT (BACKTRACKING + MRV + FORWARD CHECK)
-# ============================================================
+
 
 def assign_vehicles(data):
     clinics = list(data["clinics"].values())
@@ -393,9 +391,7 @@ def assign_vehicles(data):
     return (assignments, stats) if success else (None, stats)
 
 
-# ============================================================
-# 5. ROUTE EVALUATION, SCHEDULING, AND TEMPERATURE MODEL
-# ============================================================
+
 
 def shortest_leg(network, start, goal):
     return astar(network, start, goal)
@@ -532,9 +528,6 @@ def evaluate_route(data, vehicle, route, algorithm="A*", leg_cache=None):
     }
 
 
-# ============================================================
-# 6. HILL CLIMBING & GENETIC ALGORITHM
-# ============================================================
 
 def route_cost(data, vehicle, route, leg_cache=None):
     return evaluate_route(data, vehicle, route, leg_cache=leg_cache)["cost"]
@@ -615,9 +608,6 @@ def genetic_algorithm(data, vehicle, clinics):
     return best, cached_cost(best), time.perf_counter() - started
 
 
-# ============================================================
-# 7. EXPERT SYSTEM
-# ============================================================
 
 def expert_system(data, vehicle, route_result):
     findings = []
@@ -638,9 +628,7 @@ def expert_system(data, vehicle, route_result):
     return findings
 
 
-# ============================================================
-# 8. PLANNER, METRICS, AND REPORT
-# ============================================================
+
 
 def plan_deliveries(data):
     print("\n========== INPUT VALIDATION ==========")
@@ -774,9 +762,7 @@ def save_report(data, plan, filename="coldchain_report.txt"):
     print(f"\nReport saved as: {filename}")
 
 
-# ============================================================
-# 9. DYNAMIC REPLANNING
-# ============================================================
+
 
 def apply_disruption(data):
     print("\n========== DYNAMIC REPLANNING ==========")
@@ -820,9 +806,6 @@ def apply_disruption(data):
     return False
 
 
-# ============================================================
-# 10. MAIN PROGRAM
-# ============================================================
 
 def main():
     try:
